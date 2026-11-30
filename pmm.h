@@ -26,6 +26,9 @@ int vet_cap_moc[MAX_MOC];
 //vetor de indice de objetos ordenados
 int vet_ind_obj_ord[MAX_OBJ];
 
+void simann(float alfa, int sa_max, float temp_ini, float temp_fin, Solucao& s, float tem_max);
+void grasp(int lrc, float tem_max, Solucao& s, float& temp_exe, float &tem_mel,int& qtd_sol);
+
 void heu_bl_rand(Solucao& s, const int iter);
 void heu_bl_pm(Solucao&s);
 void heu_bl_mm(Solucao &s);

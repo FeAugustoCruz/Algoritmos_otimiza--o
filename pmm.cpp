@@ -12,14 +12,13 @@ int main(void){
 
 
     char arq[50];
-    strcpy(arq, "pmm1.txt");//Vai copiar o texto pnm1 para o array arq!
-    //OBS caso de erro coloque "..//" para sair do diretório e entrar em outro
+    strcpy(arq, "pmm1.txt");
     ler_dados(arq);
 
     /*ordenar_objetos();
-    //for(int j = 0; j < num_obj; j ++){
-    //    printf("%d ", vet_ind_obj_ord[j]);
-    //}
+    for(int j = 0; j < num_obj; j ++){
+        printf("%d ", vet_ind_obj_ord[j]);
+    }
     clock_t h;
     double tempoA, tempoG, tempoAG;
     Solucao solA, solG, solAG;
@@ -42,9 +41,9 @@ int main(void){
     printf("FOA: %d\t tempo %.5f\n", solA.fo, tempoA);
     printf("FOG: %d\t tempo %.5f\n", solG.fo, tempoG);
     printf("FOAG: %d\t tempo %.5f\n", solAG.fo, tempoAG);
-    //escrever_sol(solA);
-    //strcpy(arq, "");
-    //testar_dados(arq);
+    escrever_sol(solA);
+    strcpy(arq, "");
+    testar_dados(arq);
 
     SolucaoBIN solB;
     memset(&solB, 0, sizeof(SolucaoBIN));//Vai zerar a matriz inteira! função conhecida como (zero-biting)
@@ -61,7 +60,7 @@ int main(void){
 
     double tempo1 = ((double)(clock() - h1)) / CLOCKS_PER_SEC;
     printf("FO %d\tTempo: %.5f\n", solB.fo, tempo1);
-    //escrever_solBIN(solB);
+    escrever_solBIN(solB);
     printf("\n");
 
     Solucao sol;
@@ -80,26 +79,79 @@ int main(void){
     printf("FO %d\tTempo: %.5f\n", sol.fo, tempo);
 
     //escrever_sol(sol);
-    */
+    
 
-    /*Solucao sol, viz;
+    Solucao sol, viz;
     heu_con_ale(sol);
     calcular_FO(sol);
     memcpy(&viz, &sol, sizeof(Solucao));
     gerar_vizinha(viz);
     calcular_FO(viz);
     escrever_sol(sol);
-    escrever_sol(viz);*/
-    printf("TESTE!!!");
+    escrever_sol(viz);
     Solucao spm, smm, sra;
     heu_con_ale(sra);
     calcular_FO(sra);
     memcpy(&spm, &sra, sizeof(Solucao));
     memcpy(&smm, &sra, sizeof(Solucao));
     printf("\n\nRD: %d\tMM: %d\tPM: %d\t\n", sra.fo, smm.fo, spm.fo);
-    heu_bl_rand(sra, 3 * num_obj * num_moc);
+    heu_bl_rand(sra, 3 * num_obj * num_moc);*/
+
+    ordenar_objetos();
+
+    Solucao sol;
+    heu_con_ale(sol);
+    calcular_FO(sol);
+    //Não pode ser negativo!
+    simann(0.975, num_obj * num_moc, sol.fo, 0.01, sol, 10);
+    printf("FO: %d", sol.fo);
+
+    grasp(10,10,sol,tem_exe, tem_mel, qtd_sol);
 
     return 0;
+}
+
+void simann(float alfa, int sa_max, float temp_ini, float temp_fin, Solucao& s, float tem_exe)
+{
+    Solucao s_atual, s_viz;
+
+    memcpy(&s_atual, &s, sizeof(Solucao));
+
+    double temp = temp_ini;
+
+    while (temp > temp_fin)
+    {
+        for (int i = 0; i < sa_max; i++)
+        {
+            memcpy(&s_atual, &s, sizeof(Solucao));
+            gerar_vizinha(s_viz);
+            calcular_FO(s_viz);
+            //Invertido pois é maximização
+            double delta = s_atual.fo - s_viz.fo;
+            if (delta < 0)
+            {
+                memcpy(&s_atual, &s_viz, sizeof(Solucao));
+                //Invertido pois é maximização
+                if (s_viz.fo > s.fo)        
+                {
+                    memcpy(&s, &s_viz, sizeof(Solucao));
+                }else{
+                    
+                }
+                
+            }
+            
+        }
+        temp = temp * alfa;
+        float tempo = ((double)(clock() - h)  / CLOCKS_PER_SEC);
+        
+    }
+    
+}
+
+void grasp(int lrc, float tem_max, Solucao& s, float& temp_exe, float &tem_mel,int& qtd_sol)
+{
+
 }
 
 void heu_bl_rand(Solucao& s, const int iter)
